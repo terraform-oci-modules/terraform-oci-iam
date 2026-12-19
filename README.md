@@ -3,13 +3,6 @@
 Terraform module which creates IAM resources on Oracle Cloud Infrastructure (OCI):
 **compartments, groups, dynamic groups, and policies**, plus group membership.
 
-Designed to be familiar to users of the [terraform-aws-modules/iam/aws](https://github.com/terraform-aws-modules/terraform-aws-iam)
-module, mapped to the authorization primitives OCI actually has. AWS IAM and OCI IAM
-are structurally different (no roles, statements instead of JSON documents, policies
-attached to compartments rather than principals) - see
-[docs/feature_parity.md](docs/feature_parity.md) for the full mapping and the design
-rationale.
-
 Available on the [Terraform Registry](https://registry.terraform.io/modules/terraform-oci-modules/iam/oci) and the [OpenTofu Registry](https://search.opentofu.org/module/terraform-oci-modules/iam/oci). The same `source` works with `terraform init` and `tofu init`.
 
 ## Usage
@@ -180,7 +173,12 @@ tag-namespace governance. Not applicable: everything from the `iam-role` submodu
 
 Each example ships with a [`terraform test`](https://developer.hashicorp.com/terraform/language/tests) file that applies real OCI resources, asserts key outputs, then destroys on completion. A credential-less mock suite (`tests/unit_mappings.tftest.hcl`) covers the input-mapping logic. See [docs/testing.md](docs/testing.md) for prerequisites, OCI auth setup, and how to run the tests.
 
-## AWS to OCI feature parity
+## Coming from AWS
+
+Designed to be familiar to users of the [terraform-aws-modules/iam/aws](https://github.com/terraform-aws-modules/terraform-aws-iam)
+module, mapped to the authorization primitives OCI actually has. AWS IAM and OCI IAM
+are structurally different (no roles, statements instead of JSON documents, policies
+attached to compartments rather than principals).
 
 See [docs/feature_parity.md](docs/feature_parity.md) for the full comparison against
 `terraform-aws-modules/iam/aws`: feature, variable and output mapping, what is not
@@ -188,7 +186,7 @@ applicable to OCI, what is out of scope, and what is not yet implemented.
 
 ## Related Projects
 
-### Official Oracle module
+### Other OCI modules
 
 Oracle maintains official IAM building blocks under
 [oracle-terraform-modules](https://github.com/oracle-terraform-modules) (for example
