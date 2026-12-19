@@ -10,6 +10,8 @@ attached to compartments rather than principals) - see
 [docs/feature_parity.md](docs/feature_parity.md) for the full mapping and the design
 rationale.
 
+Available on the [Terraform Registry](https://registry.terraform.io/modules/terraform-oci-modules/iam/oci) and the [OpenTofu Registry](https://search.opentofu.org/module/terraform-oci-modules/iam/oci). The same `source` works with `terraform init` and `tofu init`.
+
 ## Usage
 
 ```hcl
